@@ -186,57 +186,6 @@ return {
 		},
 	},
 	{
-		"nvim-tree/nvim-tree.lua",
-		dependencies = {
-			"nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
-		},
-		config = function()
-			-- disable netrw at the very start of your init.lua
-			vim.g.loaded_netrw = 1
-			vim.g.loaded_netrwPlugin = 1
-
-			require("nvim-tree").setup({
-				sync_root_with_cwd = true,
-				renderer = {
-					full_name = true,
-					group_empty = true,
-					special_files = {},
-					symlink_destination = false,
-					indent_markers = {
-						enable = true,
-					},
-					icons = {
-						git_placement = "signcolumn",
-						show = {
-							file = true,
-							folder = false,
-							folder_arrow = true,
-							git = true,
-						},
-					},
-				},
-				update_focused_file = {
-					enable = true,
-					update_root = true,
-					ignore_list = { "help" },
-				},
-				diagnostics = {
-					enable = true,
-					show_on_dirs = true,
-				},
-				filters = {
-					custom = {
-						"^.git$",
-					},
-				},
-			})
-		end,
-		keys = {
-			{ "<leader>pp", ":NvimTreeToggle<CR>", desc = "Open Files" },
-			{ "<leader>p", ":NvimTreeFocus<CR>", desc = "Focus Files" },
-		},
-	},
-	{
 		"stevearc/oil.nvim",
 		keys = {
 			{ "-", "<cmd>Oil<cr>", desc = "open parent directory" },

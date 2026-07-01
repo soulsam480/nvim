@@ -22,5 +22,5 @@ require("lazy").setup({
 	},
 	dev = { path = "~/projects/personal" },
 	install = { colorscheme = { require("config.color-scheme").scheme } },
-	checker = { enabled = true },
+	checker = { enabled = false },
 })

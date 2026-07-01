@@ -19,3 +19,9 @@ vim.keymap.set("n", "gf", function()
 
 	vim.cmd("edit " .. cfile)
 end, { desc = "edit file under current cursor" })
+
+vim.keymap.set("n", "|", function()
+	vim.cmd.wincmd("=")
+end, {
+	desc = "Equalize window sizes",
+})

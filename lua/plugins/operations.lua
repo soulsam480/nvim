@@ -220,4 +220,7 @@ return {
 		},
 		config = true,
 	},
+	{
+		"https://github.com/justinmk/guh.nvim",
+	},
 }
