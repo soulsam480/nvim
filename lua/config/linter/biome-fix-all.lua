@@ -29,7 +29,7 @@ vim.api.nvim_create_user_command("BiomeFixAll", function()
 	-- Save the current buffer to ensure changes aren't lost
 	vim.cmd("write")
 
-	local biome_cmd = { get_bime_binary(), "lint", "--write", "--unsafe" }
+	local biome_cmd = { get_bime_binary(), "check", "--write", "--unsafe" }
 
 	-- Add --config flag if biome.jsonc is found
 	local config_file = find_biome_config()
