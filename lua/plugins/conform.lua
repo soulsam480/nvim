@@ -15,6 +15,8 @@ return {
 
 		local options = {
 			formatters_by_ft = {
+				swift = { "swiftformat" },
+				python = { "ruff_format" },
 				lua = { "stylua" },
 				javascript = js_formatters,
 				typescript = js_formatters,

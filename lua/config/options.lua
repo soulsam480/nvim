@@ -20,6 +20,7 @@ vim.opt.listchars = {
 vim.cmd([[tnoremap <Esc> <C-\><C-n>]])
 
 vim.api.nvim_set_option("clipboard", "")
+vim.lsp.set_log_level("off")
 
 vim.diagnostic.config({
 	virtual_lines = {
@@ -27,8 +28,7 @@ vim.diagnostic.config({
 		format = function(diagnostic)
 			local message = diagnostic.message .. " [" .. (diagnostic.source or "")
 
-			local rule_name = diagnostic.user_data and diagnostic.user_data.lsp and
-			diagnostic.user_data.lsp.code
+			local rule_name = diagnostic.user_data and diagnostic.user_data.lsp and diagnostic.user_data.lsp.code
 
 			if rule_name then
 				message = message .. "]" .. " (" .. rule_name .. ")"

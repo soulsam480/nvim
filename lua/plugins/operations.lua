@@ -220,5 +220,4 @@ return {
 		},
 		config = true,
 	},
-
 }

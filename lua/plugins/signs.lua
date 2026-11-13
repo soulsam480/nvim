@@ -29,6 +29,15 @@ return {
 				color = { fg = "#ff9e64" },
 			}
 
+			require("utils.openrouter").setup({ interval_seconds = 60 })
+
+			local openrouter = {
+				function()
+					return require("utils.openrouter").get_status()
+				end,
+				color = { fg = vim.g.tinted_gui0B, bg = vim.g.tinted_gui01 },
+			}
+
 			require("lualine").setup({
 				options = {
 					theme = "base16",
@@ -51,6 +60,7 @@ return {
 						},
 						noice_search,
 						"filetype",
+						openrouter,
 						nvimbattery,
 					},
 				},
