@@ -122,6 +122,8 @@ return {
 							"!**/.worktrees",
 							"-g",
 							"!**/.playwright-cli",
+							"-g",
+							"!**/.venv-*"
 						},
 					},
 				},

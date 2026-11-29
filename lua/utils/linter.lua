@@ -16,6 +16,7 @@ local biome_config_files = {
 local oxlint_config_files = {
 	"oxlintrc.json",
 	".oxlintrc.json",
+	".oxfmtrc.json"
 }
 
 local eslint_format_files = {
@@ -63,7 +64,7 @@ end
 
 -- function to check if there's a linter config for provided
 M.has_linter = function(linter)
-	if linter == "oxlint" then
+	if linter == "oxlint" or linter == "oxmfmt" then
 		return M.check_files(oxlint_config_files)
 	end
 

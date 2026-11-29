@@ -32,12 +32,8 @@ return {
 					"svelte",
 					"jsonls",
 					"biome",
-					"elixirls",
 					"ruff",
 					"ty",
-					-- "pylsp",
-					"rust_analyzer",
-					"astro",
 					"tsc",
 				},
 				automatic_enable = {

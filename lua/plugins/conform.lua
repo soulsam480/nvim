@@ -2,15 +2,22 @@ return {
 	"stevearc/conform.nvim",
 	event = { "BufReadPre", "BufNewFile" },
 	config = function()
+		require("conform").formatters.bun_fmt = function(_)
+			return {
+				command = require("conform.util").find_executable({
+					"bun",
+				}, "fmt"),
+			}
+		end
+
 		local js_formatters = {}
 
 		if require("utils.linter").has_linter("prettier") and not require("utils.linter").has_linter("biome") then
 			table.insert(js_formatters, "prettierd")
-		elseif require("utils.linter").has_linter("eslint-format") then
-			table.insert(js_formatters, "eslint_format")
-		else
+		elseif require("utils.linter").has_linter("biome") then
 			table.insert(js_formatters, "biome")
-			-- table.insert(js_formatters, "deno_fmt")
+		else
+			table.insert(js_formatters, "bun_fmt")
 		end
 
 		local options = {
@@ -28,8 +35,8 @@ return {
 				yaml = js_formatters,
 				-- ruby = { "rubocop" },
 				-- eruby = { "rubocop" },
-				markdown = { "deno_fmt" },
-				vue = { "deno_fmt" },
+				markdown = { "bun_fmt" },
+				vue = { "bun_fmt" },
 				sql = { "sqruff" },
 			},
 			format_on_save = {

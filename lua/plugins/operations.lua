@@ -219,5 +219,5 @@ return {
 			"MunifTanjim/nui.nvim",
 		},
 		config = true,
-	},
+	}
 }
